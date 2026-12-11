@@ -15,7 +15,7 @@ Produce an implementation-oriented plan whose scope, requirements, architecture,
 
 For a focused question or review, work only on the relevant part. Default to concise decisions, short contracts, meaningful quality targets, and enough traceability to explain the plan. Do not turn a small MVP into a complete software requirements specification. Expand details when they affect boundaries, technology choices, state, acceptance, or an explicit request for a full specification. Do not invent extra stories or diagrams to meet a fixed count.
 
-Use the user's requested language, otherwise the conversation language. These English instructions do not require English output.
+Use the user's requested language, otherwise the conversation language, for user-facing explanations, questions, progress messages, and handoff. Apply any separately requested document language to that document. These English instructions do not require English output.
 
 ## Work in the available agent environment
 
@@ -27,11 +27,13 @@ Inspect local files and generate artifacts only when the environment supports th
 
 ## Establish context and output expectations
 
+For substantive planning, first resolve the deliverable. Reuse an explicit chat-only or document request. Otherwise, ask once: "Would you like the plan only in chat or also as a document?" A language or word limit alone does not resolve this choice. If questions are only possible in conversation, put this question near the start of the response and then provide useful independent planning. Do not wait silently or create an unrequested file.
+
+If a document is wanted, clarify only the missing format, language, destination, and required template or structure in one short question. Do not repeat settled choices or ask a document-preference question for a brief explanation or focused review. Read [deliverables.md](references/deliverables.md) for the relevant artifact workflow.
+
 Use supplied requirements, existing project documents, and the available repository before asking for information they already contain. For an existing codebase, inspect its actual structure and local instructions. Treat reference documents as evidence; distinguish a binding brief from a sample that may be incomplete.
 
 Identify the intended outcome, users or callers, main flow, target platform, project stage, and consequential constraints. Ask about missing facts that materially change the design, such as offline operation, hardware limits, data residency, or a required integration. Continue independent work while waiting. Record less consequential unknowns as assumptions with their consequences.
-
-For substantive planning with no stated deliverable preference, ask once whether the user wants the result only in chat or also as a document. If a document is wanted, clarify only the missing format, language, destination, and required template or structure. Bundle these preferences into one short question. Do not repeat settled choices or ask this question for a brief explanation. Output preferences need not block architecture reasoning; until they are settled, continue in chat and do not create an unrequested file.
 
 Preserve established IDs, goals, metrics, release boundaries, and technology constraints. Flag contradictions and propose the smallest explicit change. Do not silently replace the user's product or expand the MVP.
 
@@ -41,7 +43,7 @@ Let scenarios, data, quality requirements, deployment conditions, and risks driv
 
 Do not assume every product needs a web server, accounts, a database, or cloud hosting. Use commands and file contracts for a CLI, public API contracts for a library, device interfaces and timing constraints for embedded software, and gameplay/state/content boundaries for a game. Use wireframes where a user interface needs them. A C4 container is a runtime or data-storage unit, not necessarily a Docker container.
 
-Show component responsibilities, data ownership, important contracts, and behavior under relevant failures. Compare alternatives when uncertainty or a costly decision warrants it; avoid technology catalogs. Distinguish the architecture being proposed from the system that exists and from a migration plan.
+Show component responsibilities, data ownership, important contracts, and behavior under relevant failures. Qualify reliability guarantees by the failure model, such as exceptions, forced process termination, or power loss, and pair them with representative checks. Compare alternatives when uncertainty or a costly decision warrants it; avoid technology catalogs. Distinguish the architecture being proposed from the system that exists and from a migration plan.
 
 ## Keep decisions and evidence connected
 

@@ -37,6 +37,8 @@ Keep these concepts separate:
 
 Writing a document does not establish approval or implementation. A component diagram does not demonstrate an NFR. A successful integration call does not establish the outcome it is intended to support.
 
+For persistence and recovery, distinguish exception cleanup, crash recovery, atomic visibility, and durability. A `finally` block does not run after forced termination or power loss; atomic replacement alone does not prove power-loss durability. Define the intended failure model, platform assumptions, restart behavior, and a check that exercises that failure, rather than claiming a stronger guarantee from a weaker mechanism or test.
+
 ## Relationships
 
 A traceability row can connect a goal/requirement, story or scenario, design, responsible component, and verification with a short expected result. Include epics or code references if they exist. Relationships may be many-to-many; do not link every requirement to every goal merely to fill the table.

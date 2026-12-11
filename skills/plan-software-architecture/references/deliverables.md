@@ -15,7 +15,7 @@ Bundle these into one concise question rather than a sequence of confirmations. 
 
 Do not ask about choices already supplied or unambiguously implied by a filename or an established workflow. A request for an English Markdown plan at a specified path already resolves those choices. Do not ask a document-preference question for a brief explanation or focused review.
 
-Use an asynchronous question when available and continue independent planning. Otherwise, ask in the normal conversation and include any useful independent analysis in the current response. The absence of an answer is not permission to create a file or choose an external destination. Until preferences are settled, provide useful planning in chat. A required unanswered choice should block only the dependent artifact operation.
+Use an asynchronous question when available and continue independent planning. Otherwise, put the deliverable question near the start of the normal response and include any useful independent analysis. A language or word limit by itself does not settle whether a document is wanted. The absence of an answer is not permission to create a file or choose an external destination. Until preferences are settled, provide useful planning in chat. A required unanswered choice should block only the dependent artifact operation.
 
 ## Produce the chosen artifact
 
