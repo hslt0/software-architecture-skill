@@ -1,0 +1,4 @@
+interface:
+  display_name: "Software Architecture Planning"
+  short_description: "Connect goals, architecture decisions, and implementation"
+  default_prompt: "Use $plan-software-architecture to plan or review my project's architecture, keeping the scope and level of detail appropriate to the project."
