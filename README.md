@@ -1,6 +1,6 @@
 # Software Architecture Planning Skill
 
-A reusable Codex skill for planning and reviewing software architecture. It connects goals, requirements, scenarios, design decisions, implementation slices, and verification without imposing a particular stack or documentation process.
+A reusable [Agent Skills](https://agentskills.io/specification) bundle for planning and reviewing software architecture. It connects goals, requirements, scenarios, design decisions, implementation slices, and verification without imposing a particular stack or documentation process.
 
 The method adapts to web applications, services, desktop and mobile software, games, command-line tools, libraries, and embedded systems. It can start from an idea or work with existing requirements and source code.
 
@@ -28,48 +28,90 @@ skills/
       deliverables.md
 ```
 
-The skill is self-contained and contains no project-specific source documents or personal report templates.
+The skill is self-contained and contains no project-specific source documents or personal report templates. The shared instructions and references work independently of any vendor's tools. `agents/openai.yaml` adds optional Codex interface metadata; other agents do not need it.
 
 ## Install
 
-Copy the `skills/plan-software-architecture` directory into your Codex skills directory:
+Clone or download this repository, then copy the entire `skills/plan-software-architecture` directory into one supported skills directory for your agent. Keep its `references` folder alongside `SKILL.md`.
 
-- `$CODEX_HOME/skills/` when `CODEX_HOME` is configured.
-- Otherwise, `~/.codex/skills/`.
+The paths below are parent directories: append `/plan-software-architecture` to each one. Project paths are relative to the project where you want to use the skill; `~` means your home directory.
 
-The resulting skill directory should contain `SKILL.md` directly. The repository's README is not part of the installed skill payload.
+| Agent | Project directory | Personal directory | Documentation |
+| --- | --- | --- | --- |
+| Codex | `.agents/skills` | `~/.agents/skills` | [Skills](https://learn.chatgpt.com/docs/build-skills) |
+| Claude Code | `.claude/skills` | `~/.claude/skills` | [Skills](https://code.claude.com/docs/en/skills) |
+| GitHub Copilot CLI | `.github/skills` | `~/.copilot/skills` | [Agent skills](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) |
+| Cursor-compatible Agents Window | `.cursor/skills` | `~/.cursor/skills` | [Agent skills](https://cursor.com/docs/context/skills) |
+| Gemini CLI | `.gemini/skills` | `~/.gemini/skills` | [Agent skills](https://geminicli.com/docs/cli/skills/) |
+| OpenCode | `.opencode/skills` | `~/.config/opencode/skills` | [Skills](https://opencode.ai/docs/skills/) |
+
+Use one installation per agent and scope to avoid duplicate copies being discovered. Several clients also accept `.agents/skills`; check the linked documentation for aliases, version requirements, and cloud-session behavior. An existing Codex setup may use `$CODEX_HOME/skills` or `~/.codex/skills`; update that copy if your installation already discovers it.
+
+For example, run either command set from this repository's root to install for Claude Code in another project. Replace the target project path; choose an unused destination so you do not merge with an older copy.
+
+PowerShell:
+
+```powershell
+$target = 'C:\path\to\your-project\.claude\skills'
+New-Item -ItemType Directory -Force -Path $target | Out-Null
+Copy-Item -LiteralPath './skills/plan-software-architecture' -Destination $target -Recurse
+```
+
+macOS / Linux shell:
+
+```sh
+target='/path/to/your-project/.claude/skills'
+mkdir -p "$target"
+cp -R skills/plan-software-architecture "$target/"
+```
+
+The result should be `<target>/plan-software-architecture/SKILL.md`, with the references in the same skill directory. The repository README is not part of the installed payload. Reload skills or restart the client if necessary.
+
+These layouts follow the linked documentation. The workflow has been exercised in Codex; execution in every listed client has not been tested.
 
 ## Use
 
-Invoke `$plan-software-architecture` and describe the product, its constraints, and the decision you need help with.
+Select the skill in your agent's skill menu or ask it to use `plan-software-architecture`. Describe the product, its constraints, and the decision you need help with. Codex supports `$plan-software-architecture`; Claude Code supports `/plan-software-architecture`. Other clients use their own discovery and invocation mechanisms.
 
 Examples:
 
 ```text
-Use $plan-software-architecture to plan a small offline inventory tool.
+Use the plan-software-architecture skill to plan a small offline inventory tool.
 Keep the MVP focused and explain persistence, failure handling, and verification.
 ```
 
 ```text
-Use $plan-software-architecture for a single-player 2D game.
+Use the plan-software-architecture skill for a single-player 2D game.
 Focus on the gameplay loop, state ownership, saves, and a playable vertical slice.
 ```
 
 ```text
-Use $plan-software-architecture to review this repository's current design
+Use the plan-software-architecture skill to review this repository's current design
 and propose an incremental migration. Preserve its public API.
 ```
 
 ```text
-Use $plan-software-architecture to write a concise architecture plan
+Use the plan-software-architecture skill to write a concise architecture plan
 in English Markdown at docs/architecture.md. Do not implement the system.
 ```
 
 The instructions are in English, but the output follows the user's requested language or the conversation language.
 
+### Agents without native skill support
+
+Give the agent access to this folder and explicitly ask it to read the entry point and follow the relevant references:
+
+```text
+Read skills/plan-software-architecture/SKILL.md and the supporting references
+it selects. Use that workflow to plan this project's architecture.
+Keep the MVP focused and state assumptions and unavailable evidence.
+```
+
+Adjust that path to the actual location. If the agent cannot read files, provide `SKILL.md` and the relevant reference contents in its context. This is a manual workflow, not automatic skill discovery. A prompt-only agent can provide analysis in chat; reading a repository, creating files, rendering documents, or accessing services requires corresponding host capabilities.
+
 ## Output behavior
 
-For substantive planning with no specified deliverable, the skill asks once whether a document is wanted. If so, it clarifies missing format, language, destination, and template preferences. It continues independent planning while waiting and can deliver useful work in chat.
+For substantive planning with no specified deliverable, the skill asks once whether a document is wanted. If so, it clarifies missing format, language, destination, and template preferences. It can deliver useful independent planning in chat; it uses asynchronous questions only when the host supports them.
 
 Already-specified preferences are reused. Short questions do not trigger a document questionnaire. There are no mandatory academic sections, fonts, page counts, or personal formatting rules.
 

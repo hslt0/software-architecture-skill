@@ -15,13 +15,15 @@ Bundle these into one concise question rather than a sequence of confirmations. 
 
 Do not ask about choices already supplied or unambiguously implied by a filename or an established workflow. A request for an English Markdown plan at a specified path already resolves those choices. Do not ask a document-preference question for a brief explanation or focused review.
 
-Use an asynchronous question when available and continue independent planning. The absence of an answer is not permission to create a file or choose an external destination. Until preferences are settled, provide useful planning in chat. A required unanswered choice should block only the dependent artifact operation.
+Use an asynchronous question when available and continue independent planning. Otherwise, ask in the normal conversation and include any useful independent analysis in the current response. The absence of an answer is not permission to create a file or choose an external destination. Until preferences are settled, provide useful planning in chat. A required unanswered choice should block only the dependent artifact operation.
 
 ## Produce the chosen artifact
 
 Respect the requested template and current repository conventions. A formal report, lightweight design note, architecture decision record, and game architecture brief need different structures; do not impose an academic report on all of them.
 
 Use the format-specific document or diagram tools available in the environment. An artifact tool or another explicit user instruction may require a preliminary local file as part of an authorized conversion workflow; treat it as an intermediate, not an additional requested deliverable.
+
+If the requested format cannot be produced or inspected with available tools, explain that limitation and ask whether an available alternative is acceptable. Provide useful content in chat while waiting; do not label plain text as an exported Word or PDF file.
 
 Create or update only the requested outputs and authorized destinations. A local plan request does not imply publishing a website, opening a public repository, sending a message, or creating external issues.
 

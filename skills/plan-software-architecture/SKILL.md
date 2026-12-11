@@ -17,6 +17,14 @@ For a focused question or review, work only on the relevant part. Default to con
 
 Use the user's requested language, otherwise the conversation language. These English instructions do not require English output.
 
+## Work in the available agent environment
+
+Resolve supporting file paths relative to the directory containing this `SKILL.md`, regardless of its installation location. Use the host's available file, search, question, document, and diagram capabilities; no particular vendor, tool name, or external service is required. `agents/openai.yaml` is optional Codex interface metadata and is not needed to follow this workflow.
+
+If asynchronous questions are unavailable, ask in the normal conversation. Complete independent reasoning in the current response where useful, then wait for any required answer. Do not claim to continue background work without an actual capability to do so.
+
+Inspect local files and generate artifacts only when the environment supports those operations. If a source, format, renderer, or integration is unavailable, state the limitation and provide the useful analysis possible from accessible evidence. Do not invent source inspection, generated files, or verification results. Offer an alternative format when needed rather than silently substituting it.
+
 ## Establish context and output expectations
 
 Use supplied requirements, existing project documents, and the available repository before asking for information they already contain. For an existing codebase, inspect its actual structure and local instructions. Treat reference documents as evidence; distinguish a binding brief from a sample that may be incomplete.
