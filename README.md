@@ -67,7 +67,7 @@ cp -R skills/plan-software-architecture "$target/"
 
 The result should be `<target>/plan-software-architecture/SKILL.md`, with the references in the same skill directory. The repository README is not part of the installed payload. Reload skills or restart the client if necessary.
 
-These layouts follow the linked documentation. The workflow has been exercised in Codex and in the CLI bundled with OpenCode Desktop 2.5.1. Other listed clients have not received behavioral testing. See the [OpenCode test results](tests/opencode-smoke.md) for the tested model, scenarios, corrections, and limitations.
+These layouts follow the linked documentation. The workflow has been exercised in Codex, the CLI bundled with OpenCode Desktop 2.5.1, and GitHub Copilot CLI 1.0.125. Other listed clients have not received behavioral testing. See the [OpenCode results](tests/opencode-smoke.md) and [Copilot results](tests/copilot-smoke.md) for the tested models, scenarios, corrections, and remaining compliance issues.
 
 ## Use
 
@@ -123,4 +123,4 @@ If the Skill Creator tools are available in your environment, run their `quick_v
 
 For behavioral checks, try a realistic brief in an isolated workspace and review the actual result: scope, platform assumptions, output preferences, traceability, and evidence labels. The installed skill itself requires no bundled executable scripts or third-party packages.
 
-The [OpenCode smoke test](tests/opencode-smoke.md) records seven real runs across four scenarios, including regression checks after two instruction improvements. These are observed samples, not a guarantee of identical output from every model or client.
+The [OpenCode smoke test](tests/opencode-smoke.md) records seven real runs across four scenarios, including regression checks after two instruction improvements. The [Copilot smoke test](tests/copilot-smoke.md) records six runs across the same four scenarios; native loading worked, while some output constraints were only partially followed. These are observed samples, not a guarantee of identical output from every model or client.

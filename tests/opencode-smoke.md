@@ -8,7 +8,7 @@ Test date: 2026-12-11.
 - Agent: built-in `build`; model: `opencode/deepseek-v4.1-flash-free`.
 - Installation: the complete skill folder copied into each isolated project's `.opencode/skills/plan-software-architecture/` directory.
 - Invocation: the request named the skill; it did not tell the model where to find `SKILL.md` or which reference to read.
-- Initial revision: `52ad76e`. Regression runs used the updated skill accompanying this report, with unchanged requests and input files in fresh directories.
+- Initial revision: `52ad76e`; regression revision: `f67d329`. Regression runs used unchanged requests and input files in fresh directories. Later instruction changes are not implicitly covered by those historical runs.
 - Project policies denied shell commands, web tools, subagents, external directories, and file edits. The document case allowed writing only `docs/architecture.md`. Questions were requested in response text because the sessions were noninteractive.
 
 Each run used a new session:

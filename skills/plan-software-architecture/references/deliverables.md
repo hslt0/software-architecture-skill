@@ -31,4 +31,6 @@ Create or update only the requested outputs and authorized destinations. A local
 
 Check that the deliverable preserves the agreed scope, decisions, assumptions, statuses, and references. For a repository document, verify its links and referenced code paths. For a rendered Word/PDF report, inspect pagination, tables, figures, captions, fonts, and layout against the chosen template. Do not claim visual verification based only on extracted text.
 
+Treat explicit length limits as acceptance criteria. Draft with room below a maximum, count words or pages with available tools, and shorten an oversized result before handoff. If counting is unavailable, keep the draft conservatively short and state any unverified limit rather than assuming that a "concise" label satisfies it.
+
 Keep temporary files and validation logs out of the final artifact. Return the requested deliverable with a short explanation of its scope and any material unresolved decisions. Do not add unrequested alternate formats just because conversion is available.
